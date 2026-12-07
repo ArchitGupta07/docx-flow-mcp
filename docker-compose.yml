@@ -1,0 +1,12 @@
+services:
+  docx-flow-mcp:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    environment:
+      # host.docker.internal reaches docx-flow-be running on the host
+      DOCX_FLOW_API_URL: ${DOCX_FLOW_API_URL:-http://host.docker.internal:3000/api/v1}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ./data/files:/data/files
+      - ./data/output:/data/output
