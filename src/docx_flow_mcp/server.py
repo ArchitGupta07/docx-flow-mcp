@@ -19,6 +19,13 @@ mcp = FastMCP(
     ),
 )
 
+@mcp.custom_route("/health", methods=["GET"])
+async def health(request):
+    from starlette.responses import JSONResponse
+
+    return JSONResponse({"status": "ok"})
+
+
 PathArg = Annotated[str | None, Field(description="Path inside the shared files dir")]
 UrlArg = Annotated[str | None, Field(description="HTTP(S) URL to download the file from")]
 B64Arg = Annotated[str | None, Field(description="Base64 file content (needs filename)")]

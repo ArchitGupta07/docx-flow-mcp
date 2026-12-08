@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: docx-flow-mcp
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: MCP_TRANSPORT
+        value: http
+      - key: DOCX_FLOW_API_URL
+        value: https://be.ilovedox.com/api/v1
